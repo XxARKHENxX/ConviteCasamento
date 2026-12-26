@@ -1,0 +1,48 @@
+body:has(#cover:not([hidden])) main{max-width:none}
+#cover{
+ height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;
+ background:linear-gradient(122deg,#fffdf680,transparent 46%,#79694e24),url(relevo.webp) center 18%/cover;
+}
+.mail{
+ width:min(88vw,84vh,610px);width:min(88vw,84svh,610px);
+ aspect-ratio:1.46;position:relative;isolation:isolate;container-type:inline-size;
+}
+.mail i,.note{position:absolute;inset:0}
+.back{background:#d9cbb4;box-shadow:0 1px 2px #49311266,0 5px 9px #60441e40,1cqw 5cqw 8cqw #6750334d}
+.back:after,.wing:before,.pocket:before,.lid:before,.lid:after,.note:before{
+ content:"";position:absolute;inset:0;background:linear-gradient(122deg,#fffdf988,#af946624),url(relevo.webp) center bottom/100% auto;
+}
+.back:after{background-position:center top}
+.wing:before{clip-path:polygon(0 0,53% 52%,0 100%);background-color:#ece1cf}
+.right{transform:scaleX(-1);filter:brightness(.96)}
+.pocket,.lid{filter:drop-shadow(0 .35cqw .55cqw #56391450)}
+.pocket:before{clip-path:polygon(0 100%,0 100%,48% 42%,52% 42%,100% 100%,100% 100%);background-image:linear-gradient(155deg,#fffdf9,#fffcf5aa),url(relevo.webp)}
+.lid{transform-origin:top;z-index:3;filter:drop-shadow(0 .45cqw .35cqw #64461e44) drop-shadow(0 2cqw 2cqw #674a2533)}
+.lid:before,.lid:after{clip-path:polygon(0 0,100% 0,100% 2%,53% 56%,51% 57.4%,49% 57.4%,47% 56%,0 2%);background-position:center top}
+.lid:after{opacity:0;background:linear-gradient(#9a764443,transparent),url(relevo.webp) center top/cover}
+#seal{position:absolute;left:40%;top:38%;width:20%;aspect-ratio:1;border:0;padding:0;background:none;border-radius:50%;z-index:4;box-shadow:.6cqw 1.4cqw 1.8cqw #412b1266}
+#seal:after{content:"";position:absolute;inset:-9%;border:1.5px solid #a07f43;border-radius:50%;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%,100%{opacity:0;transform:scale(.94)}22%{opacity:.78}85%,100%{opacity:0;transform:scale(1.32)}}
+.note{inset:4%;display:grid;place-content:center;justify-items:center;background:#fffcf5;box-shadow:0 .8cqw 3cqw #54401e45}
+.note:before{background-position:center top;opacity:.52}
+.note:after{content:"";position:absolute;inset:3%;border:1px solid #ac894f99;outline:1px solid #b6986355;outline-offset:3px}
+.note img{position:relative;width:74cqw;mix-blend-mode:multiply}
+.note span{position:relative;font:3cqw Georgia;letter-spacing:.42em;color:#79592e}
+.opening #seal{opacity:0;transform:translateY(-14%) scale(1.14);transition:.33s}
+.opening #seal:after{display:none}
+.opening .lid{animation:lift .92s .24s both}
+.opening .lid:after{opacity:1;transition:opacity 0s .7s}
+@keyframes lift{0%{transform:perspective(160cqw) rotateX(0);z-index:3}50%{transform:perspective(160cqw) rotateX(90deg);z-index:3}50.1%{z-index:0}100%{transform:perspective(160cqw) rotateX(180deg);z-index:0}}
+.opening .mail{animation:lower 2.6s both}
+@keyframes lower{0%,12%{transform:none}39%{transform:translateY(22%)}85%,100%{transform:translateY(140%)}}
+.opening .note{animation:draw 2.6s both}
+@keyframes draw{0%,35%{transform:none}78%{transform:translateY(-122%)}100%{transform:translateY(-152.17%) scale(1.11)}}
+.opening .shell{animation:depart 2.6s both}
+@keyframes depart{0%,68%{opacity:1}90%,100%{opacity:0}}
+#cover.opening{animation:fadePaper .55s 2.95s both}
+@keyframes fadePaper{to{opacity:0}}
+body:has(#cover.opening) main{background:#faf7ef}
+.story{min-height:0;animation:appear .55s both}
+@keyframes appear{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#cover,#cover *,#seal:after,.story{animation:none!important;transition:none!important}}
+.opening .lid.shell{animation:lift .92s .24s both,depart 2.6s both}
